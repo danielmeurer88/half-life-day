@@ -35,7 +35,7 @@ jobs:
         run: npm run build
 
       - name: Prepare Pages files
-        run: cp dist/guntersblumer-spieleabend-ssg/browser/index.html dist/guntersblumer-spieleabend-ssg/browser/404.html
+        run: cp dist/half-life-day/browser/index.html dist/half-life-day/browser/404.html
 
       - name: Configure Pages
         uses: actions/configure-pages@v6
@@ -43,7 +43,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: dist/guntersblumer-spieleabend-ssg/browser
+          path: dist/half-life-day/browser
 
   deploy:
     needs: build
