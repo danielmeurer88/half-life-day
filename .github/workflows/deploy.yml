@@ -32,7 +32,7 @@ jobs:
         run: npm ci
 
       - name: Build
-        run: npm run build
+        run: npm run build -- --base-href /${{ github.event.repository.name }}/
 
       - name: Prepare Pages files
         run: cp dist/half-life-day/browser/index.html dist/half-life-day/browser/404.html
