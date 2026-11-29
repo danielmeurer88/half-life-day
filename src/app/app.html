@@ -21,20 +21,21 @@
 <main>
   <section class="hero" aria-labelledby="page-title">
     <p class="eyebrow">A milestone calculator</p>
-    <h1 id="page-title">The day you’ve known them for <em>half</em> your life.</h1>
+    <h1 id="page-title">The day an event is part of you <em>half</em> your life.</h1>
     <p class="lede">
-      Add two birthdays and we’ll find the dates the older person has known the younger for ½, ⅓,
-      and ¼ of their own life — the classic parent-and-child calculation.
+      Add someone’s birthday and a date from their life — a child’s birthday, a wedding day, the day
+      a friendship began. We’ll find the exact dates when the time since that day is ½, ⅓, and ¼ of
+      their life.
     </p>
   </section>
 
   <section class="calculator" aria-labelledby="calculator-title">
-    <h2 id="calculator-title" class="sr-only">Birthday calculator</h2>
+    <h2 id="calculator-title" class="sr-only">Milestone calculator</h2>
 
     <div class="calc-panel">
       <div class="fields">
         <div class="field">
-          <label for="birthday-one">First birthday</label>
+          <label for="birthday-one">Someone’s birthday</label>
           <input
             id="birthday-one"
             type="date"
@@ -47,7 +48,7 @@
         </div>
 
         <div class="field">
-          <label for="birthday-two">Second birthday</label>
+          <label for="birthday-two">Day one</label>
           <input
             id="birthday-two"
             type="date"
@@ -61,7 +62,10 @@
       </div>
 
       <div class="calc-footer">
-        <p class="hint" id="birthday-hint">Don’t worry about who’s older — we’ll sort that out.</p>
+        <p class="hint" id="birthday-hint">
+          Day one can be any date — a child’s birthday, a wedding day, the start of anything. Don’t
+          worry about the order; we’ll work out which is which.
+        </p>
         <div class="actions">
           <button type="button" class="btn-ghost" (click)="useExample()">Try an example</button>
           <button
@@ -84,18 +88,18 @@
   <section class="results" aria-labelledby="results-title" aria-live="polite">
     <div class="results-head">
       <h2 id="results-title">The milestones</h2>
-      <p>Assuming they met on day one.</p>
+      <p>Assuming the clock started on day one.</p>
     </div>
 
     @if (result(); as result) {
       <div class="summary">
         <div class="summary-person older">
-          <span class="role">Older</span>
+          <span class="role">Their birthday</span>
           <span class="summary-date">{{ result.olderBirthdayLabel }}</span>
         </div>
         <div class="summary-gap">{{ result.gapLabel }}</div>
         <div class="summary-person younger">
-          <span class="role">Younger</span>
+          <span class="role">Day one</span>
           <span class="summary-date">{{ result.youngerBirthdayLabel }}</span>
         </div>
       </div>
@@ -113,7 +117,7 @@
             </div>
 
             <h3 class="card-label">{{ milestone.label }}</h3>
-            <p class="card-owner">of the older person’s life</p>
+            <p class="card-owner">of their life</p>
             <p class="card-date">{{ milestone.dateLabel }}</p>
             <p class="card-when">
               <span
@@ -130,11 +134,11 @@
 
             <dl class="ages">
               <div>
-                <dt>Older</dt>
+                <dt>Their age</dt>
                 <dd>{{ milestone.olderAge }} yrs</dd>
               </div>
               <div>
-                <dt>Younger</dt>
+                <dt>Since day one</dt>
                 <dd>{{ milestone.youngerAge }} yrs</dd>
               </div>
             </dl>
@@ -163,12 +167,12 @@
 
       <div class="how-copy">
         <p>
-          We assume the older person has known the younger since the younger person’s birthday. For
-          a parent and child, that’s day one.
+          We assume the time starts on day one — the child’s birthday in the classic parent-and-child
+          calculation, or a wedding day, or the start of anything else worth counting.
         </p>
         <p>
-          At the <strong>1/n</strong> mark, the time known equals one nth of the older person’s
-          life. With <strong>A</strong> as the older birthday and <strong>B</strong> as the younger,
+          At the <strong>1/n</strong> mark, the time since day one equals one nth of the person’s
+          life. With <strong>A</strong> as the person’s birthday and <strong>B</strong> as day one,
           that gives:
         </p>
         <div
@@ -180,7 +184,8 @@
         </div>
         <p class="fine-print">
           Dates are calculated in whole days and rounded down to the calendar day the milestone is
-          reached. The older and younger people are detected automatically from the two birthdays.
+          reached. The two dates are sorted automatically: the earlier is the birthday, the later is
+          day one.
         </p>
       </div>
     </div>

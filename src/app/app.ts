@@ -48,7 +48,7 @@ export class App {
     if (first > today || second > today) {
       return {
         kind: 'error',
-        message: 'Birthdays cannot be in the future.',
+        message: 'Dates cannot be in the future.',
       };
     }
 
@@ -56,7 +56,7 @@ export class App {
       return {
         kind: 'error',
         message:
-          'Both birthdays are the same. Add two different dates so we can find the older and younger person.',
+          'Both dates are the same. Add two different dates so we can find the birthday and day one.',
       };
     }
 
@@ -80,14 +80,14 @@ export class App {
     const state = this.state();
 
     if (state.kind === 'partial') {
-      return 'One more birthday to go.';
+      return 'One more date to go.';
     }
 
     if (state.kind === 'error') {
       return 'Fix the dates above to see the milestones.';
     }
 
-    return 'Two birthdays. Three dates worth remembering.';
+    return 'Two dates. Three dates worth remembering.';
   });
 
   protected readonly emptySubtitle = computed(() => {
@@ -98,10 +98,10 @@ export class App {
     }
 
     if (state.kind === 'partial') {
-      return 'Add the second birthday to see the dates.';
+      return 'Add day one — a child’s birthday, a wedding day, the start of anything — to see the dates.';
     }
 
-    return 'Enter both birthdays above and the dates will appear here.';
+    return 'Enter the birthday and day one above, and the dates will appear here.';
   });
 
   protected onFirstBirthdayInput(event: Event): void {

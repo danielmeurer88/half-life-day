@@ -1,10 +1,12 @@
 # Half a Life
 
-A small Angular app for a big milestone: the day an older person has known a
-younger person for **half**, **a third**, or **a quarter** of their own life.
+A small Angular app for a big milestone: the day the time since any day in a
+person's life has been **half**, **a third**, or **a quarter** of their own
+life.
 
-Enter two birthdays and the app finds all three dates, plus how old each person
-will be when the milestone arrives.
+Enter a birthday and any other date — a child's birthday, a wedding day, the
+start of a friendship — and the app finds all three dates, plus the ages at
+each milestone.
 
 ## The calculation
 
@@ -17,9 +19,10 @@ D = (n × B − A) / (n − 1)
 ```
 
 The app calculates this for `n = 2`, `3`, and `4`. The classic use case is a
-parent and child, where day one is the younger person's birthday. The older and
-younger birthdays are detected automatically, so the two dates can be entered in
-either order.
+parent and child, where day one is the younger person's birthday — but day one
+can be any date: a wedding day, the start of a friendship, anything worth
+counting. The birthday (earlier date) and day one (later date) are detected
+automatically, so the two dates can be entered in either order.
 
 Dates are handled as whole UTC days to avoid time-zone and daylight-saving
 drift. A milestone that lands partway through a day is shown on the calendar day
