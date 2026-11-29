@@ -1,0 +1,193 @@
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Half a Life home">
+    <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+      <circle
+        cx="15"
+        cy="20"
+        r="10.5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        opacity=".35"
+      />
+      <circle cx="25" cy="20" r="10.5" fill="none" stroke="var(--amber)" stroke-width="1.5" />
+      <circle cx="20" cy="20" r="1.6" fill="var(--amber)" />
+    </svg>
+    <span>Half a Life</span>
+  </a>
+  <a class="nav-link" href="#how-it-works">How it works</a>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="page-title">
+    <p class="eyebrow">A milestone calculator</p>
+    <h1 id="page-title">The day you’ve known them for <em>half</em> your life.</h1>
+    <p class="lede">
+      Add two birthdays and we’ll find the dates the older person has known the younger for ½, ⅓,
+      and ¼ of their own life — the classic parent-and-child calculation.
+    </p>
+  </section>
+
+  <section class="calculator" aria-labelledby="calculator-title">
+    <h2 id="calculator-title" class="sr-only">Birthday calculator</h2>
+
+    <div class="calc-panel">
+      <div class="fields">
+        <div class="field">
+          <label for="birthday-one">First birthday</label>
+          <input
+            id="birthday-one"
+            type="date"
+            autocomplete="off"
+            [value]="firstBirthday()"
+            [attr.aria-invalid]="error() ? 'true' : null"
+            aria-describedby="birthday-hint"
+            (input)="onFirstBirthdayInput($event)"
+          />
+        </div>
+
+        <div class="field">
+          <label for="birthday-two">Second birthday</label>
+          <input
+            id="birthday-two"
+            type="date"
+            autocomplete="off"
+            [value]="secondBirthday()"
+            [attr.aria-invalid]="error() ? 'true' : null"
+            aria-describedby="birthday-hint"
+            (input)="onSecondBirthdayInput($event)"
+          />
+        </div>
+      </div>
+
+      <div class="calc-footer">
+        <p class="hint" id="birthday-hint">Don’t worry about who’s older — we’ll sort that out.</p>
+        <div class="actions">
+          <button type="button" class="btn-ghost" (click)="useExample()">Try an example</button>
+          <button
+            type="button"
+            class="btn-ghost"
+            [disabled]="!firstBirthday() && !secondBirthday()"
+            (click)="clear()"
+          >
+            Clear
+          </button>
+        </div>
+      </div>
+
+      @if (error(); as message) {
+        <p class="error" role="alert">{{ message }}</p>
+      }
+    </div>
+  </section>
+
+  <section class="results" aria-labelledby="results-title" aria-live="polite">
+    <div class="results-head">
+      <h2 id="results-title">The milestones</h2>
+      <p>Assuming they met on day one.</p>
+    </div>
+
+    @if (result(); as result) {
+      <div class="summary">
+        <div class="summary-person older">
+          <span class="role">Older</span>
+          <span class="summary-date">{{ result.olderBirthdayLabel }}</span>
+        </div>
+        <div class="summary-gap">{{ result.gapLabel }}</div>
+        <div class="summary-person younger">
+          <span class="role">Younger</span>
+          <span class="summary-date">{{ result.youngerBirthdayLabel }}</span>
+        </div>
+      </div>
+
+      <div class="cards">
+        @for (milestone of result.milestones; track milestone.denominator; let index = $index) {
+          <article
+            class="card"
+            [class.featured]="index === 0"
+            [class.is-past]="milestone.status === 'past'"
+          >
+            <div class="card-head">
+              <span class="fraction" aria-hidden="true">{{ milestone.fraction }}</span>
+              <span class="card-number" aria-hidden="true">0{{ index + 1 }}</span>
+            </div>
+
+            <h3 class="card-label">{{ milestone.label }}</h3>
+            <p class="card-owner">of the older person’s life</p>
+            <p class="card-date">{{ milestone.dateLabel }}</p>
+            <p class="card-when">
+              <span
+                class="status-dot"
+                [class.is-today]="milestone.status === 'today'"
+                aria-hidden="true"
+              ></span>
+              {{ milestone.relativeLabel }}
+            </p>
+
+            <div class="bar" aria-hidden="true">
+              <span [style.width.%]="milestone.percent"></span>
+            </div>
+
+            <dl class="ages">
+              <div>
+                <dt>Older</dt>
+                <dd>{{ milestone.olderAge }} yrs</dd>
+              </div>
+              <div>
+                <dt>Younger</dt>
+                <dd>{{ milestone.youngerAge }} yrs</dd>
+              </div>
+            </dl>
+          </article>
+        }
+      </div>
+    } @else {
+      <div class="empty">
+        <div class="empty-fractions" aria-hidden="true">
+          <span>½</span>
+          <span>⅓</span>
+          <span>¼</span>
+        </div>
+        <p class="empty-title">{{ emptyTitle() }}</p>
+        <p class="empty-sub">{{ emptySubtitle() }}</p>
+      </div>
+    }
+  </section>
+
+  <section class="how" id="how-it-works" aria-labelledby="how-title">
+    <div class="how-grid">
+      <div class="how-intro">
+        <p class="eyebrow">The math</p>
+        <h2 id="how-title">A little arithmetic, a lot of time.</h2>
+      </div>
+
+      <div class="how-copy">
+        <p>
+          We assume the older person has known the younger since the younger person’s birthday. For
+          a parent and child, that’s day one.
+        </p>
+        <p>
+          At the <strong>1/n</strong> mark, the time known equals one nth of the older person’s
+          life. With <strong>A</strong> as the older birthday and <strong>B</strong> as the younger,
+          that gives:
+        </p>
+        <div
+          class="formula"
+          role="math"
+          aria-label="D equals n times B minus A, divided by n minus 1"
+        >
+          D = (n × B − A) ÷ (n − 1)
+        </div>
+        <p class="fine-print">
+          Dates are calculated in whole days and rounded down to the calendar day the milestone is
+          reached. The older and younger people are detected automatically from the two birthdays.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span>Half a Life · Built with Angular, prerendered as a static site.</span>
+  <span>For the milestones that sneak up on us.</span>
+</footer>
